@@ -6,14 +6,14 @@ require "pg"
 db = DB.open("postgres://localhost/pgvector_example")
 db.exec "CREATE EXTENSION IF NOT EXISTS vector"
 db.exec "DROP TABLE IF EXISTS documents"
-db.exec "CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(1536))"
+db.exec "CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(2048))"
 
 def embed(texts, input_type)
   api_key = ENV.fetch("CO_API_KEY")
   url = "https://api.cohere.com/v2/embed"
   data = {
     "texts"           => texts,
-    "model"           => "embed-v4.0",
+    "model"           => "embed-v5.0-pro",
     "input_type"      => input_type,
     "embedding_types" => ["ubinary"],
   }
